@@ -1,5 +1,7 @@
-### ------------------------- Flutter.gitignore ------------------------ ###
+## User Info
+# (Este comentario es solo para ti, no lo copies si no quieres)
 
+### ------------------------- Flutter.gitignore ------------------------ ###
 # Miscellaneous
 *.class
 #*.lock
@@ -71,6 +73,14 @@ unlinked_spec.ds
 **/android/**/GeneratedPluginRegistrant.java
 **/android/key.properties
 # *.jks
+
+# ¡NUEVO: Ignorar archivos grandes de profiling y depuración de Android
+*.hprof
+**/*.hprof
+android/*.hprof
+android/java_pid*.hprof
+**/heapdump*.hprof
+**/mat_*.hprof
 
 # iOS/XCode related
 **/ios/**/*.mode1v3
@@ -304,7 +314,7 @@ replay_pid*
 /intellij
 workspace.xml
 *.versionsBackup
-/idea/testData/debugger/tinyApp/classes*
+.idea/testData/debugger/tinyApp/classes*
 /jps-plugin/testData/kannotator
 /js/js.translator/testData/out/
 /js/js.translator/testData/out-min/
@@ -698,7 +708,7 @@ tags
 [._]*.un~
 
 
-### ------------------------ Windows.gitignore  ------------------------ ###
+### ------------------------ Windows.gitignore ------------------------ ###
 
 # Windows thumbnail cache files
 Thumbs.db
@@ -831,6 +841,21 @@ Temporary Items
 
 # Include any specific files here.
 
+# ¡NUEVO: Archivos sensibles o grandes que no deben subirse
+.env
+env.g.dart
+*g.dart
+**/generated_plugin_registrant.cc
+**/generated_plugin_registrant.h
+**/generated_plugins.cmake
+
+# Logs y dumps temporales adicionales
+*.log
+crash_reports/
+screenshots/
+temp/
+*.tmp
+*.bak
 
 ### ---------------------------- References ---------------------------- ###
 
@@ -857,11 +882,3 @@ Temporary Items
 # Archives         - https://github.com/github/gitignore/blob/main/Global/Archives.gitignore
 # Backup           - https://github.com/github/gitignore/blob/main/Global/Backup.gitignore
 # JEnv             - https://github.com/github/gitignore/blob/main/Global/JEnv.gitignore
-
-
-.env
-env.g.dart
-*g.dart
-**/generated_plugin_registrant.cc
-**/generated_plugin_registrant.h
-**/generated_plugins.cmake
